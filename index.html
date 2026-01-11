@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-Br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma 77 </title>
+    <link rel="stylesheet" href="77.css">
+</head>
+<body>
+
+    <header>
+        <div class="content">
+            <h1>Enigma 77</h1>
+
+            <h2>Regras</h2>
+            
+            <div class="Regras">
+            <p> 1 - Digite apenas números.</p>
+            <p>2 - Os números devem ser de 1 a 77.</p>
+            <p> 3 - Não são permitidos números repetidos.</p>
+            <p>4 - Você tem 7 tentativas.</p>
+</div>
+
+<div class="sorte">
+    <p class="Adicione">Adicione um Número: </p>
+    </div>
+
+<form onsubmit="boa(); return false;" >
+
+<input type="text" id="num"> 
+<button type="submit">boa sorte</button>
+        </div>
+
+        <div class="resposta">
+            <p id="res"></p>
+        </div>
+
+        <h3>Números já digitados:</h3>
+        <ul id="lista"></ul>
+        </form>
+    </header>
+
+    <script>
+
+        
+
+        let pc = Math.floor(Math.random() * 77) + 1
+        let numeros = []
+        let tentativas = 0
+        let jogofinalizado = false
+
+        function reiniciarjogo(){
+        pc = Math.floor(Math.random() * 77) + 1
+         numeros = []
+         tentativas = 0
+         jogofinalizado = false
+
+         document.getElementById("res").innerHTML = ""
+         document.getElementById("lista").innerHTML = ""
+         document.getElementById("num").value = ""
+        }
+
+
+        function boa(){
+
+            if(jogofinalizado)
+                return
+            
+            let num = document.getElementById("num").value
+            let res = document.getElementById("res")
+            let lista = document.getElementById("lista")
+
+            
+
+            if(num  === ""){
+                res.innerHTML = "Por favor, insira um número."
+                res.style.color = "red"
+                return
+            }
+
+            num = Number(num)
+
+            if(isNaN(num)){
+                res.innerHTML = "Por favor, insira um número válido."
+                res.style.color = "red"
+                return
+            }
+
+            if(num < 1 || num > 77){
+                res.innerHTML = "O número precisa estar entre 1 e 77."
+                res.style.color = "red"
+                return
+            }
+
+
+
+            if(numeros.includes(num)){
+                res.innerHTML = "Número repetido."
+                res.style.color = "red"
+                return
+            }
+            numeros.push(num)
+
+
+              lista.innerHTML = ""
+              for(let i in numeros){
+                lista.innerHTML += `<li>${numeros[i]} <br> `
+              }
+
+              window.scrollTo({
+                top:document.body.scrollHeight,
+                behavior: "smooth"
+              })
+
+
+              tentativas++
+
+              if(tentativas >= 7){
+                res.innerHTML = `Suas tentativas acabaram. O número era ${pc}. <br>`
+                res.innerHTML += "Reiniciando em 5 segundos..."
+                res.style.color = "red"
+                
+                jogofinalizado = true
+                setTimeout(reiniciarjogo, 5500)
+                return
+              }
+
+
+
+            if(num === pc){
+                res.innerHTML = `Você acertou! Parabéns! O número era ${pc}. <br>`
+                res.innerHTML += "reniciando em 5 segundos..."
+                res.style.color = "green"
+
+                jogofinalizado = true
+                setTimeout(reiniciarjogo, 5500)
+                return
+
+
+            } else if(num > pc){
+                res.innerHTML = "O número é <strong>menor</strong>."
+                res.style.color = "blue"
+
+            }else{
+                res.innerHTML = "O número é <strong>maior</strong>."
+                res.style.color = "green"
+            }
+        }
+    
+    </script>
+    
+</body>
+</html>

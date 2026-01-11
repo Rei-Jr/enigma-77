@@ -1,0 +1,92 @@
+body{
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #f0f0f0;
+    color: #333333;
+    margin: 0;
+    padding: 20px;
+    
+
+}
+h1{
+    color: #4cacac;
+    text-align: center;
+
+}
+p{
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.content{
+    max-width: 500px;
+    margin: 100%;
+    margin: auto;
+    padding: 20px;
+}
+
+button{
+    background-color: #4cacac;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 15px;
+
+}
+
+button:hover{
+    background-color: #303730;
+}
+
+.resposta{
+    margin-top: 30px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+header{
+    margin-top: 20px;
+    padding: 10px;
+    border:  1px solid #ccc;
+    border-radius: 10px;
+    background-color: rgb(241, 247, 245);
+
+}
+
+ul{
+    list-style-type: square;
+    padding-left: 15px;
+}
+
+input[type="text"]{
+    padding: 8px;
+    border:  1px solid #ccc;
+    border-radius: 10px;
+    width: 100px;
+    margin-right: 10px;
+
+
+}
+
+#lista{
+    max-height: 120px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+#lista::-webkit-scrollbar{
+    width: 6px;
+}
+
+#lista::-webkit-scrollbar-thumb{
+    background-color: #4cacac;
+    border-radius: 10px;
+
+}
+
+
+
+
+
